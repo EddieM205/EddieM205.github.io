@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Eddie Profile</title>
+    <meta name="description" content="" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body onLoad="fetchData()">
+    <!-- 
+    Profolio OutLine:
+    - Name
+    - Profile Picture 
+    - Description 
+    - List Of Projects
+    -->
+    <div class="about-me">
+      <div class="container-avatar">
+        <img id="circle-avatar" width="100px" height="100px" src="" />
+      </div>
+      <div>
+        <h1 id="full-name"></h1>
+        <h3 id="username"></h3>
+        <h4 id="position"></h4>
+        <p id="bio"></p>
+        <p><strong>Company:</strong> <span id="company"></span></p>
+        <p><strong>Public Repos:</strong> <span id="repos"></span></p>
+        <a id="github-link" target="_blank">View on GitHub</a>
+      </div>
+    </div>
+    <div class="repo-list">
+      <h2>Repositories</h2>
+      <ul id="repo-list"></ul>
+    </div>
+    <script src="./script.js" async defer></script>
+  </body>
+</html>

@@ -7,7 +7,7 @@ async function fetchData() {
     }
     const data = await response.json();
     // Map GitHub data fields to element IDs
-    const getData = {
+    const gitInfo = {
       company: data.company,
       "full-name": data.name?.replace(
         ": Fullstack Developer | Passionate Coder",
@@ -22,12 +22,14 @@ async function fetchData() {
     };
     // console.log(data);
     // Update text fields
-    Object.entries(getData).forEach(([id, value]) => {
+    Object.entries(gitInfo).forEach(([id, value]) => {
       const items = document.getElementById(id);
-      if (items && value) items.textContent = value;
+      if (items && value) {
+        items.textContent = value;
+      }
     });
-    const getImage = document.getElementById("circle-avatar");
-    if (getImage && getData.image) getImage.src = getData.image;
+    const profileImage = document.getElementById("circle-avatar");
+    if (getImage && gitInfo.image) profileImage.src = getData.image;
     const gitHubLink = document.getElementById("github-link");
     gitHubLink.href = data.html_url;
   } catch (error) {
@@ -45,14 +47,14 @@ async function fetchRepos() {
     if (!resp.ok) {
       throw new Error("could not fetch Repo");
     }
-    const getRepos = await resp.json();
+    const repos = await resp.json();
     const repoList = document.getElementById("repo-list");
-    getRepos.forEach((repo) => {
+    repos.forEach((repo) => {
       const li = document.createElement("li");
       li.innerHTML = `<a href="${repo.html_url}" target="_blank">${repo.name}</a> ⭐ ${repo.stargazers_count}`;
       repoList.appendChild(li);
     });
-    console.log(getRepos);
+    console.log(repos);
   } catch (error) {
     console.error(error);
   }

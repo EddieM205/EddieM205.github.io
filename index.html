@@ -16,30 +16,24 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body onLoad="fetchData()">
-    <!-- 
-    Profolio OutLine:
-    - Name
-    - Profile Picture 
-    - Description 
-    - List Of Projects
-    -->
-    <div class="about-me">
-      <div class="container-avatar">
-        <img id="circle-avatar" width="100px" height="100px" src="" />
-      </div>
-      <div>
+    <div class="main-container">
+      <!-- Profile Sidebar -->
+      <div class="about-me">
+        <img id="circle-avatar" src="" />
         <h1 id="full-name"></h1>
         <h3 id="username"></h3>
         <h4 id="position"></h4>
         <p id="bio"></p>
-        <p><strong>Company:</strong> <span id="company"></span></p>
+        <p>company: <strong>🏢 </strong> <span id="company"></span></p>
         <p><strong>Public Repos:</strong> <span id="repos"></span></p>
         <a id="github-link" target="_blank">View on GitHub</a>
       </div>
-    </div>
-    <div class="repo-list">
-      <h2>Repositories</h2>
-      <ul id="repo-list"></ul>
+
+      <!-- Repo Section -->
+      <div class="repo-list">
+        <h2>Repositories</h2>
+        <div id="repo-list" class="repo-grid"></div>
+      </div>
     </div>
     <script src="./script.js" async defer></script>
   </body>

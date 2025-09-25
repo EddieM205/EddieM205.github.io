@@ -1,65 +1,76 @@
+/* Body with Dark Grey Background */
 body {
   font-family: "Roboto", sans-serif;
   margin: 0;
   padding: 0;
-  background: linear-gradient(120deg, #f6f8fa, #6ab4e9, #ecb9ca, #d0f0d2);
-  background-size: 300% 300%;
-  animation: gradientFlow 18s ease infinite;
-  color: #24292f;
-}
-
-/* Profile Section */
-.about-me {
+  background: #1e1e1e;
+  color: #e6edf3;
   display: flex;
-  gap: 20px;
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 20px;
-  background: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
+  justify-content: center;
+  min-height: 100vh;
 }
 
-/* Avatar */
+/* Container for Profile + Repos */
+.main-container {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  width: 100%;
+  padding: 40px 20px;
+}
+
+/* Profile Sidebar */
+.about-me {
+  background: #2c2c2c;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #3c3c3c;
+  text-align: center;
+}
+
 #circle-avatar {
-  width: 150px;
-  height: 150px;
+  width: 180px;
+  height: 180px;
   border-radius: 50%;
-  border: 1px solid #d0d7de;
+  border: 2px solid #444;
+  margin-bottom: 15px;
   transition: transform 0.2s ease-in-out;
 }
 #circle-avatar:hover {
   transform: scale(1.05);
 }
 
-/* Profile Info */
 .about-me h1 {
-  font-size: 26px;
-  margin: 0;
+  font-size: 22px;
+  margin: 10px 0 5px;
+  color: #ffffff;
 }
 
 .about-me h3 {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 400;
-  color: #57606a;
-  margin-top: 5px;
+  color: #8b949e;
+  margin: 5px 0;
 }
 
 .about-me h4 {
-  margin: 10px 0 5px;
-  color: #24292f;
+  font-size: 14px;
+  margin: 8px 0;
+  color: #c9d1d9;
 }
 
 .about-me p {
   margin: 6px 0;
   font-size: 14px;
+  color: #c9d1d9;
 }
 
 .about-me a {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 12px;
   text-decoration: none;
-  background: #2da44e;
+  background: #238636;
   color: white;
   font-weight: 500;
   padding: 6px 12px;
@@ -67,54 +78,66 @@ body {
   transition: background 0.2s ease;
 }
 .about-me a:hover {
-  background: #2c974b;
+  background: #2ea043;
 }
-
-/* Repo Section */
+/* ===== Repositories Section ===== */
 .repo-list {
-  max-width: 900px;
-  margin: 20px auto 40px;
-  background: #ffffff;
+  background: #2c2c2c;
   padding: 20px;
-  border: 1px solid #d0d7de;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid #3c3c3c;
+  display: flex;
+  flex-direction: column;
 }
 
 .repo-list h2 {
   font-size: 20px;
-  margin-bottom: 15px;
-  border-bottom: 1px solid #d0d7de;
-  padding-bottom: 5px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 8px;
+  color: #f0f6fc;
 }
 
-.repo-list ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+/* Grid layout for repos */
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  align-items: stretch;
 }
 
-.repo-list li {
-  padding: 12px 0;
-  border-bottom: 1px solid #d0d7de;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+/* Repo Card */
+.repo-card {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.repo-list li:last-child {
-  border-bottom: none;
+.repo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
 }
 
-.repo-list a {
+.repo-card a {
   text-decoration: none;
-  color: #0969da;
-  font-weight: 500;
+  color: #58a6ff;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 10px;
 }
-.repo-list a:hover {
+
+.repo-card a:hover {
   text-decoration: underline;
 }
 
-/* Star Badge */
-.repo-list li span {
-  margin-left: 8px;
-  font-size: 13px;
-  color: #57606a;
+.repo-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #8b949e;
 }
